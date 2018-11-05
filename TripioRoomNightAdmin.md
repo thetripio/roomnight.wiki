@@ -94,10 +94,108 @@
 
 # 修改
 ## 跟新Token基础URI updateBaseTokenURI
-## 添加商户 addVendor
-## 通过地址删除商户 removeVendorByAddress
-## 通过ID删除商户 removeVendorById
-## 启用或者禁用商户 makeVendorValid
-## 添加支持的Token addToken
-## 移除支持的Token removeToken
+| updateBaseTokenURI |                                   |
+|:-------------------|:----------------------------------|
+| Description        | 更新当前数字化token的URI基础地址      |
+| Modifier           | msg.sender=owner(限定合约持有人执行) |
+| Constant           | FALSE                             |
 
+| 输入字段   | 类型     | 描述                      |
+|:----------|:--------|:-------------------------|
+| _uri      | string  | 当前数字化token的URI基础地址 |
+
+| 事件                 |              |
+|:--------------------|:-------------|
+| TokenBaseURIChanged | (string _uri)|
+
+## 添加商户 addVendor
+| addVendor     |               |
+|:--------------|:--------------|
+| Description   | 添加商户        |
+| Modifier      | 限合约持有人调用 |
+| Constant      | FALSE         |
+
+| 输入字段   | 类型     | 描述        |
+|:----------|:--------|:-----------|
+| _vendor   | address | 商户地址    |
+| _name     | string  | 商户名      |
+
+| 事件           |                                       |
+|:--------------|:---------------------------------------|
+| VendorAdded   | (address indexed _vendor, string _name)|
+
+## 通过地址删除商户
+| removeVendorByAddress |                  |
+|:----------------------|:-----------------|
+| Description           | 通过商户地址删除商户|
+| Modifier              | 限合约持有人调用   |
+| Constant              | FALSE            |
+
+| 输入字段   | 类型     | 描述        |
+|:----------|:--------|:-----------|
+| _vendor   | address | 商户地址     |
+
+| 事件           |                          |
+|:--------------|:--------------------------|
+| VendorRemoved | (address indexed _vendor) |
+
+## 通过ID删除商户
+| removeVendorById |                 |
+|:-----------------|:----------------|
+| Description      | 通过商户Id删除商户 |
+| Modifier         | 限合约持有人调用   |
+| Constant         | FALSE           |
+
+| 输入字段   | 类型     | 描述        |
+|:----------|:--------|:-----------|
+| _vendorId | uint256 | 商户Id     |
+
+| 事件           |                          |
+|:--------------|:--------------------------|
+| VendorRemoved | (address indexed _vendor) |
+
+## 启用或者禁用商户
+| makeVendorValid |               |
+|:----------------|:--------------|
+| Description     | 启用/禁用指定商户 |
+| Modifier        | 限合约持有人调用 |
+| Constant        | FALSE         |
+
+| 输入字段   | 类型     | 描述        |
+|:----------|:--------|:-----------|
+| _vendorId | uint256 | 商户Id     |
+| _valid    | bool    | 是否禁用    |
+
+| 事件         |                                        |
+|:------------|:---------------------------------------|
+| VendorValid | (address indexed _vendor, bool _valid) |
+
+## 添加支持的Token
+| addToken    |               |
+|:------------|:--------------|
+| Description | 添加代币类型    |
+| Modifier    | 限合约持有人调用 |
+| Constant    | FALSE         |
+
+| 输入字段   | 类型     | 描述        |
+|:----------|:--------|:-----------|
+| _contract | address | 代币合约地址 |
+
+| 事件        |                          |
+|:-----------|:-------------------------|
+| TokenAdded | (address indexed _token) |
+
+## 移除支持的Token
+| removeToken |               |
+|:------------|:--------------|
+| Description | 删除代币类型    |
+| Modifier    | 限合约持有人调用 |
+| Constant    | FALSE         |
+
+| 输入字段  | 类型     | 描述   |
+|:---------|:--------|:------|
+| _tokenId | uint256 | 代币Id |
+
+| 事件          |                  |
+|:-------------|:-----------------|
+| TokenRemoved | (uint256 _index) |
