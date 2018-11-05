@@ -56,8 +56,41 @@
 | 2       | timestamp | 创建时间： UTC时间戳 精确到秒 |
 | 3       | valid     | 商户是否有效                |
 
-## 获取所有支持的Token IDs supportedTokens
-## 通过ID获取Token详情 getToken
+## 获取所有支持的Token IDs
+| supportedTokens |                    |
+|:----------------|:-------------------|
+| Description     | 获取所有支持的代币Ids |
+| Modifier        | NULL               |
+| Constant        | TRUE               |
+
+| 输入字段 | 类型     | 描述                         |
+|:--------|:--------|:----------------------------|
+| _from   | uint256 | 搜索开始Id，如果=0则从头开始搜索 |
+| _limit  | uint256 | 每次返回数量                  |
+
+| 输出字段  | 类型      | 描述                       |
+|:--------|:----------|:--------------------------|
+| 0       | uint256[] | 代币Ids                    |
+| 1       | address   | 下一个搜索Id，如果=0则搜索结束 |
+
+## 通过ID获取Token详情
+| getToken    |                    |
+|:------------|:-------------------|
+| Description | 获取指定代币的详细信息 |
+| Modifier    | NULL               |
+| Constant    | TRUE               |
+
+| 输入字段  | 类型     | 描述   |
+|:---------|:--------|:------|
+| _tokenId | uint256 | 代币Id |
+
+| 输出字段  | 类型   | 描述            |
+|:--------|:--------|:----------------|
+| 0       | string  | 代币符号         |
+| 1       | string  | 代币名称         |
+| 2       | uint8   | 代币支持的小数位数 |
+| 3       | address | 代币地址         |
+
 
 # 修改
 ## 跟新Token基础URI updateBaseTokenURI
