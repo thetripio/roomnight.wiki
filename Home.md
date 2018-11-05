@@ -22,3 +22,4 @@
 * TripioRoomNightVendor:[0xe79c61B12279D65413Ff6C670D5d7aaC689158f6](https://etherscan.io/address/0xe79c61B12279D65413Ff6C670D5d7aaC689158f6)
 
 # 合约调用规则
+[Room NightTokenization](https://github.com/thetripio/roomnight/wiki/Room-Night-Tokenization)
