@@ -157,11 +157,69 @@
 
 
 ## 更新基础价格
+| updateBasePrice  |                          |
+|:----------------------------|:-------------------------|
+| Description                 | 更新所有日期的基础价格，如果没有设置具体日期的价格，也可以通过基础价格售卖 |
+| Modifier                    | 1、调用者为RP持有人 2、被修改RP为有效RP |
+| Constant                    | FALSE |
 
+| 输入字段   | 类型     | 描述  |
+|:----------|:--------|:------|
+| _rpid | uint256 | RP Id |
+| _tokens    | uint256[] | 调整的货币类型Ids |
+| _prices | uint256[] |调整的货币对应的价格 |
+| _inventory | uint16 |库存数量 |
+
+
+| 事件  |       |
+|:--------|:----------|
+| RatePlanBasePriceChanged  | (uint256 indexed _rpid) | 
 
 ## 创建RP
-createRatePlan
+| createRatePlan  |                          |
+|:----------------------------|:-------------------------|
+| Description                 | 生成新的RP |
+| Modifier                    | 调用者为有效商户 |
+| Constant                    | FALSE |
+
+| 输入字段   | 类型     | 描述  |
+|:----------|:--------|:------|
+| _name | string | RP 助记名 |
+| _ipfs    | bytes32 | RP 在IPFS上的存储地址 |
+
+| 事件  |       |
+|:--------|:----------|
+| RatePlanCreated  | (address indexed _vendor, string _name, bytes32 indexed _ipfs) | 
+
+
 ## 删除RP
-removeRatePlan
+| removeRatePlan  |                          |
+|:----------------------------|:-------------------------|
+| Description                 | 删除指定RP信息 |
+| Modifier                    | 限定RP持有人调用 |
+| Constant                    | FALSE |
+
+| 输入字段   | 类型     | 描述  |
+|:----------|:--------|:------|
+| _rpid | uint256 | RP Id |
+
+| 事件  |       |
+|:--------|:----------|
+| RatePlanRemoved  | (address indexed _vendor, uint256 indexed _rpid) | 
+
 ## 修改RP
-modifyRatePlan
+| modifyRatePlan  |                          |
+|:----------------------------|:-------------------------|
+| Description                 | 需改指定RP信息 |
+| Modifier                    | 限定RP持有人调用 |
+| Constant                    | FALSE |
+
+| 输入字段   | 类型     | 描述  |
+|:----------|:--------|:------|
+| _rpid | uint256 | RP Id |
+| _name | string | RP 助记名 |
+| _ipfs | bytes32 | RP 信息在IPFS上的存放地址 |
+
+| 事件  |       |
+|:--------|:----------|
+| RatePlanModified  | (address indexed _vendor, uint256 indexed _rpid, string name, bytes32 _ipfs) | 
