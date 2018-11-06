@@ -119,11 +119,46 @@
 
 # 更新
 ## 批量更新价格
-updatePrices
+| updatePrices  |                          |
+|:----------------------------|:-------------------------|
+| Description                 | 更新指定RP的价格和库存 |
+| Modifier                    | 1、调用者为RP持有人 2、被修改RP为有效RP |
+| Constant                    | FALSE |
+
+| 输入字段   | 类型     | 描述  |
+|:----------|:--------|:------|
+| _rpid | uint256 | RP Id |
+| _dates    | uint256[] | 日期列表 DEMO: [20180610,20180611] |
+| _inventory | uint16 |库存数量 |
+| _tokens    | uint256[] | 调整的货币类型Ids |
+| _prices    | uint256[] | 调整的货币对应的价格 |
+
+| 事件  |       |
+|:--------|:----------|
+| RatePlanPriceChanged    | (uint256 indexed _rpid) | 
+
 ## 批量更新库存
-updateInventories
+| updateInventories  |                          |
+|:----------------------------|:-------------------------|
+| Description                 | 更新指定RP的库存数量 |
+| Modifier                    | 1、调用者为RP持有人 2、被修改RP为有效RP |
+| Constant                    | FALSE |
+
+| 输入字段   | 类型     | 描述  |
+|:----------|:--------|:------|
+| _rpid | uint256 | RP Id |
+| _dates    | uint256[] | 日期列表 DEMO: [20180610,20180611] |
+| _inventory | uint16 |库存数量 |
+
+
+| 事件  |       |
+|:--------|:----------|
+| RatePlanInventoryChanged  | (uint256 indexed _rpid) | 
+
+
 ## 更新基础价格
-updateBasePrice
+
+
 ## 创建RP
 createRatePlan
 ## 删除RP
