@@ -3,7 +3,9 @@
 * Main：[0xd8114e9c66035b9CeE9BB7374f39AD6751811761](https://ropsten.etherscan.io/address/0xd8114e9c66035b9CeE9BB7374f39AD6751811761)
 
 # 查询
+## 返回当前数字化间夜Token的名字
 name
+
 symbol
 tokenURI
 balanceOf
