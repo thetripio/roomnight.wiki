@@ -4,7 +4,6 @@
 
 # 查询
 ## 库存查询
-inventoriesOfDate
 | inventoriesOfDate  |                          |
 |:----------------------------|:-------------------------|
 | Description                 | 通过商户Id、RP Id和日期查询库存数量 |
@@ -23,7 +22,6 @@ inventoriesOfDate
 | 1       | uint16[]  | 库存列表 | 
 
 ## 批量查价
-pricesOfDate
 | pricesOfDate  |                          |
 |:----------------------------|:-------------------------|
 | Description                 | 通过商户Id、RP Id、日期列表、货币类型Id，查询价格列表 |
@@ -43,7 +41,6 @@ pricesOfDate
 | 1       | uint256[] | 价格列表 | 
 
 ## 查价
-priceOfDate
 | priceOfDate  |                          |
 |:----------------------------|:-------------------------|
 | Description                 | 通过商户Id、RP Id、日期、货币Id查询RP价格和库存 |
@@ -64,7 +61,6 @@ priceOfDate
 | 1       | uint256 | 价格 | 
 
 ## 批量查RP
-ratePlansOfVendor
 | ratePlansOfVendor  |                          |
 |:----------------------------|:-------------------------|
 | Description                 | 查询指定商户下的所有RP Ids|
@@ -77,15 +73,13 @@ ratePlansOfVendor
 | _from     | uint256 | 搜索开始Id |
 | _limit    | uint256 | 每页搜索数量 |
 
-
-
 | 输出字段  | 类型      | 描述    |
 |:--------|:----------|:--------|
 | 0      | uint256[] | RP Ids | 
 | 1      | uint256 | 如果=0则搜索结束，!=0则为下一个搜索Id | 
 
 ## RP查询
-ratePlanOfVendor
+
 | ratePlanOfVendor  |                          |
 |:----------------------------|:-------------------------|
 | Description                 | 获取指定商户指定RP的详细信息 |
@@ -105,7 +99,6 @@ ratePlanOfVendor
 | 2      | bytes32 | IPFS的地址 | 
 
 ## 批量查询价格和库存
-pricesAndInventoriesOfDate
 | pricesAndInventoriesOfDate  |                          |
 |:----------------------------|:-------------------------|
 | Description                 | 通过商户Id、RP Id、日期列表、货币类型Id，查询价格列表 |
@@ -118,7 +111,6 @@ pricesAndInventoriesOfDate
 | _rpid     | uint256 | RP Id |
 | _dates    | uint256[] | 日期列表 DEMO: [20180610,20180611] |
 | _token    | uint256 | 货币类型Id |
-
 
 | 输出字段  | 类型      | 描述    |
 |:--------|:----------|:--------|
